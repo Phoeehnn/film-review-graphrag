@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "run_date": "2026-11-28",
+  "report_date": "2026-11-29",
+  "source_summary_sha256": "9f30bd0484bff54f3328278a1500dea1e7688e6cc3ae27729de9cc96fa823ce6",
+  "comparison": {
+    "B0": "1.4.3 frozen complete QA pipeline",
+    "U1": "1.5.0-dev frozen Agentic QA pipeline",
+    "question_count_per_variant": 76,
+    "same_model_and_data": true
+  },
+  "groups": {
+    "B0": {
+      "all": {
+        "total": 76,
+        "Y": 55,
+        "P": 16,
+        "N": 5,
+        "strict_rate": 0.7236842105263158,
+        "effective_rate": 0.9342105263157895,
+        "tokens": 331708,
+        "model_calls": 98,
+        "mean_seconds": 2.9770000000000003,
+        "p95_seconds": 6.262,
+        "errors": 0
+      },
+      "original_50": {
+        "total": 50,
+        "Y": 41,
+        "P": 5,
+        "N": 4,
+        "strict_rate": 0.82,
+        "effective_rate": 0.92,
+        "tokens": 246486,
+        "model_calls": 69,
+        "mean_seconds": 3.14594,
+        "p95_seconds": 6.350799999999999,
+        "errors": 0
+      },
+      "supplementary_6": {
+        "total": 6,
+        "Y": 4,
+        "P": 2,
+        "N": 0,
+        "strict_rate": 0.6666666666666666,
+        "effective_rate": 1.0,
+        "tokens": 14457,
+        "model_calls": 6,
+        "mean_seconds": 3.2475,
+        "p95_seconds": 3.84425,
+        "errors": 0
+      },
+      "new_challenge_20": {
+        "total": 20,
+        "Y": 10,
+        "P": 9,
+        "N": 1,
+        "strict_rate": 0.5,
+        "effective_rate": 0.95,
+        "tokens": 70765,
+        "model_calls": 23,
+        "mean_seconds": 2.4735000000000005,
+        "p95_seconds": 4.771550000000002,
+        "errors": 0
+      },
+      "boundary_E09_E20": {
+        "total": 12,
+        "Y": 6,
+        "P": 5,
+        "N": 1,
+        "strict_rate": 0.5,
+        "effective_rate": 0.9166666666666666,
+        "tokens": 45780,
+        "model_calls": 13,
+        "mean_seconds": 1.7045000000000001,
+        "p95_seconds": 2.83195,
+        "errors": 0
+      }
+    },
+    "U1": {
+      "all": {
+        "total": 76,
+        "Y": 57,
+        "P": 13,
+        "N": 6,
+        "strict_rate": 0.75,
+        "effective_rate": 0.9210526315789473,
+        "tokens": 224517,
+        "model_calls": 78,
+        "mean_seconds": 3.369013157894738,
+        "p95_seconds": 7.129,
+        "errors": 0
+      },
+      "original_50": {
+        "total": 50,
+        "Y": 36,
+        "P": 9,
+        "N": 5,
+        "strict_rate": 0.72,
+        "effective_rate": 0.9,
+        "tokens": 184294,
+        "model_calls": 63,
+        "mean_seconds": 3.46344,
+        "p95_seconds": 6.876049999999999,
+        "errors": 0
+      },
+      "supplementary_6": {
+        "total": 6,
+        "Y": 4,
+        "P": 1,
+        "N": 1,
+        "strict_rate": 0.6666666666666666,
+        "effective_rate": 0.8333333333333334,
+        "tokens": 14390,
+        "model_calls": 5,
+        "mean_seconds": 5.320333333333334,
+        "p95_seconds": 6.652,
+        "errors": 0
+      },
+      "new_challenge_20": {
+        "total": 20,
+        "Y": 17,
+        "P": 3,
+        "N": 0,
+        "strict_rate": 0.85,
+        "effective_rate": 1.0,
+        "tokens": 25833,
+        "model_calls": 10,
+        "mean_seconds": 2.54755,
+        "p95_seconds": 10.60905,
+        "errors": 0
+      },
+      "boundary_E09_E20": {
+        "total": 12,
+        "Y": 11,
+        "P": 1,
+        "N": 0,
+        "strict_rate": 0.9166666666666666,
+        "effective_rate": 1.0,
+        "tokens": 6169,
+        "model_calls": 2,
+        "mean_seconds": 0.4934166666666666,
+        "p95_seconds": 2.5880999999999994,
+        "errors": 0
+      }
+    }
+  },
+  "fast_path_subset": {
+    "B0": {
+      "total": 4,
+      "Y": 4,
+      "P": 0,
+      "N": 0,
+      "strict_rate": 1.0,
+      "effective_rate": 1.0,
+      "tokens": 24119,
+      "model_calls": 8,
+      "mean_seconds": 3.0897499999999996,
+      "p95_seconds": 3.5404999999999998,
+      "errors": 0
+    },
+    "U1": {
+      "total": 4,
+      "Y": 4,
+      "P": 0,
+      "N": 0,
+      "strict_rate": 1.0,
+      "effective_rate": 1.0,
+      "tokens": 0,
+      "model_calls": 0,
+      "mean_seconds": 0.10175000000000001,
+      "p95_seconds": 0.13859999999999997,
+      "errors": 0
+    }
+  },
+  "paired_counts": {
+    "same": 61,
+    "regressed": 7,
+    "improved": 8
+  },
+  "scoring_sources": {
+    "ai_initial_not_individually_reviewed": 128,
+    "human_review_with_ai_suggestion": 24
+  },
+  "spotcheck": {
+    "total": 24,
+    "completed": 24,
+    "agreed": 24
+  },
+  "targeted_14": {
+    "total": 14,
+    "Y": 13,
+    "P": 0,
+    "N": 1,
+    "strict_rate": 0.9285714285714286,
+    "effective_rate": 0.9285714285714286,
+    "tokens": 8233,
+    "model_calls": 3,
+    "mean_seconds": 0.8215,
+    "p95_seconds": 4.29095,
+    "errors": 0
+  },
+  "limits": [
+    "AI initial grading plus 24 author spot-checks; not 152 independent human grades.",
+    "Combined pipeline comparison, not component ablations. Challenge questions were used during development.",
+    "Latency is one warmed Engine run per question, not browser latency or a significance estimate.",
+    "Release 1.5.0 includes later fixes. These frozen grades were not replaced by repaired answers."
+  ],
+  "deltas": {
+    "token_reduction_pct": 32.31486729292028,
+    "call_reduction_pct": 20.408163265306122
+  }
+}

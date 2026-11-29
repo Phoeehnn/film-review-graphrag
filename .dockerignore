@@ -1,5 +1,7 @@
 *
 !Dockerfile
+!Dockerfile.agentic
+!app_agentic.py
 !requirements-service.txt
 !service/
 !service/**

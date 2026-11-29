@@ -52,6 +52,8 @@ class LLM:
     async def complete(self, messages, usage: Usage, **kwargs):
         for attempt in range(2):
             try:
+                if budget := getattr(usage, 'request_budget', None):
+                    budget.reserve_model(getattr(usage, 'token_reservation', 0))
                 usage.calls += 1
                 response = await self.client.chat.completions.create(**self.arguments(messages, **kwargs))
                 usage.add(response)
@@ -69,6 +71,8 @@ class LLM:
         for attempt in range(2):
             stream = None
             try:
+                if budget := getattr(usage, 'request_budget', None):
+                    budget.reserve_model(getattr(usage, 'token_reservation', 0))
                 usage.calls += 1
                 stream = await self.client.chat.completions.create(**self.arguments(messages, stream=True, stream_options={'include_usage': True}))
                 final_usage = None

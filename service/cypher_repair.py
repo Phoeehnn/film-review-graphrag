@@ -61,6 +61,12 @@ async def run_with_repair(*,llm,graph,messages,usage,filters,max_rewrites,trace,
     seen=set()
     for attempt in range(max_rewrites+1):
         started=time.monotonic()
+        if attempt and (budget := getattr(usage, 'correction_budget', None)):
+            try:
+                budget.reserve_correction('cypher_rewrite')
+            except Exception:
+                if trace:trace[-1]['stop_reason']='shared_correction_budget_exhausted'
+                raise
         try:
             completion=await llm.complete(messages,usage,max_tokens=1400)
         except Exception as exc:

@@ -1,0 +1,12 @@
+# Reuse the existing CPU service image. No package/model downloads in this layer.
+ARG BASE_IMAGE=filmreview-service:local
+FROM ${BASE_IMAGE}
+WORKDIR /app
+ENV HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+COPY service /app/service
+COPY ui /app/ui
+COPY pages /app/pages
+COPY docs /app/docs
+COPY .streamlit /app/.streamlit
+COPY app_agentic.py /app/app_agentic.py
+CMD ["uvicorn", "service.agentic.api:app", "--host", "0.0.0.0", "--port", "8000"]

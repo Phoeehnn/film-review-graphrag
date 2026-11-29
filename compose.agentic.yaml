@@ -1,0 +1,54 @@
+name: filmreview-agentic
+services:
+  api:
+    image: filmreview-agentic:1.5.0
+    build:
+      context: .
+      dockerfile: Dockerfile.agentic
+      args:
+        BASE_IMAGE: ${AGENTIC_BASE_IMAGE:-filmreview-service:local}
+    pull_policy: never
+    env_file: .env
+    environment:
+      NEO4J_URI: ${AGENTIC_NEO4J_URI:-bolt://host.docker.internal:17687}
+      AGENTIC_ALLOW_MODEL_CALLS: ${AGENTIC_ALLOW_MODEL_CALLS:-false}
+      AGENTIC_EMBEDDING_PATH: /models/filmreview-sbert
+      AGENTIC_RERANKER_PATH: /models/bge-reranker-base
+      SESSION_DIR: /sessions
+      CACHE_ENABLED: 'false'
+      HF_HOME: /tmp/huggingface
+      HF_HUB_OFFLINE: '1'
+      TRANSFORMERS_OFFLINE: '1'
+    volumes:
+      - type: bind
+        source: ${AGENTIC_MODEL_ROOT:-./models}
+        target: /models
+        read_only: true
+        bind:
+          create_host_path: false
+      - ./var/agentic-container/sessions:/sessions
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    ports:
+      - '127.0.0.1:${AGENTIC_API_PORT:-18020}:8000'
+    healthcheck:
+      test: ['CMD', 'python', '-c', "import urllib.request; urllib.request.urlopen('http://localhost:8000/ready',timeout=10)"]
+      interval: 15s
+      timeout: 12s
+      retries: 20
+      start_period: 90s
+    restart: unless-stopped
+  ui:
+    image: filmreview-agentic:1.5.0
+    pull_policy: never
+    command: ['streamlit','run','ui/agentic_entry.py','--server.address','0.0.0.0','--server.port','8501','--server.headless','true','--browser.gatherUsageStats','false']
+    environment:
+      API_BASE_URL: http://api:8000
+      AGENTIC_REVIEW_ENABLED: 'false'
+      AGENTIC_ALLOW_MODEL_CALLS: ${AGENTIC_ALLOW_MODEL_CALLS:-false}
+    ports:
+      - '127.0.0.1:${AGENTIC_UI_PORT:-18520}:8501'
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped

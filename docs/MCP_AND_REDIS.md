@@ -1,3 +1,7 @@
+# Agentic MCP
+
+新版六工具已复用重排、证据检查与有界补检，启动及传输见[部署说明](AGENTIC_DEPLOYMENT.md#新版-mcp)。原mcp_server入口保留。
+
 # MCP 工具接入与 Redis 加速
 
 MCP 将系统的六个查询工具开放给兼容客户端；Redis 为重复查询提供缓存，并按配置控制接口请求频率。
