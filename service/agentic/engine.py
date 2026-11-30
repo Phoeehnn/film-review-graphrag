@@ -24,12 +24,14 @@ from .statistical_intent import statistical_kind
 from .statistics_checks import normalize_metric_metadata, check_metric_explanation
 from .boundaries import unsupported_request
 from .scoped_retriever import AgenticRetriever
+from .graph import AgenticGraphStore
 
 
 class AgenticEngine(Engine):
     def __init__(self, settings, *, reranker=None, **kwargs):
         if 'llm' not in kwargs:kwargs['llm']=BudgetedLLM(settings)
         if 'encoder' not in kwargs:kwargs['encoder']=OfflineEncoder(settings)
+        if kwargs.get('graph') is None:kwargs['graph']=AgenticGraphStore(settings)
         super().__init__(settings,**kwargs)
         if 'retriever' not in kwargs:
             self.retriever=AgenticRetriever(settings,self.graph,self.encoder)
@@ -230,7 +232,9 @@ class AgenticEngine(Engine):
             return
         if not result.evidence:
             result.status='insufficient_evidence'
-            result.answer='本次检索未找到足够支持问题的评论证据；这不表示整个数据库一定不存在相关评论。'
+            result.answer=('本次检索时间预算不足，尚未完成证据核验；请缩小筛选范围后重试。'
+                if gate.get('stop_reason')=='time_budget' else
+                '本次检索未找到足够支持问题的评论证据；这不表示整个数据库一定不存在相关评论。')
             return
         rendered=render_statistics(metadata,rows)
         if rendered and not req.comments:
@@ -239,6 +243,8 @@ class AgenticEngine(Engine):
             trace.append({'stage':'Generate','mode':'deterministic_statistics','model_calls':0})
             return
         limitations=[]
+        if gate.get('stop_reason')=='time_budget':
+            limitations.append('本轮补检或重排达到时间预算，先展示已核对证据；不能据此断言全库没有其他结果。')
         if gate['decision']!='answered':
             limitations.append('证据覆盖不完整：'+','.join(gate.get('missing',[]))+'。只说明已确认部分，不能声称已满足所有条件。')
             result.status='partial'

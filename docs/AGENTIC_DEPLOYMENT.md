@@ -13,6 +13,8 @@
 
 ## Docker 启动
 
+当前main包含[条件检索与执行效率修复](RETRIEVAL_FIXES.md)。更新源码后需执行下面的构建命令，再重建API容器；仅重启旧镜像不会加载新代码。示例镜像名是本地构建标签，Git历史标签保持不变。
+
 ```bash
 docker build --network=none --pull=false -f Dockerfile.agentic -t filmreview-agentic:1.5.0 .
 docker compose -f compose.agentic.yaml up -d --no-build --pull never

@@ -10,6 +10,8 @@ class AgenticSettings(Settings):
     agentic_fast_path_enabled: bool = True
     agentic_candidate_count: int = Field(default=20, ge=20, le=20)
     agentic_retry_candidates: int = Field(default=40, ge=21, le=50)
+    agentic_condition_scan_limit: int = Field(default=200, ge=40, le=500)
+    agentic_generation_reserve_seconds: float = Field(default=15, ge=0, le=30)
     agentic_max_corrections: int = Field(default=2, ge=0, le=2)
     agentic_max_model_calls: int = Field(default=5, ge=1, le=5)
     agentic_token_reservation: int = Field(default=64000, ge=1000, le=200000)

@@ -57,10 +57,13 @@ def require_named_emotion_scope(question, scope, movies):
 def resolve_scope(question, filters, movies, topics):
     quoted_exact=[]
     for title in re.findall(r'《([^》]+)》',question):
+        isolated=resolve_filters('《'+title+'》',filters.model_copy(update={'movie':None}),movies,topics)
         matches=[m for m in movies if normalize_name(title) in normalize_name(m)]
         exact=[m for m in matches if normalize_name(m)==normalize_name(title) or m.split(' ')[0]==title]
         if len(matches)>1 and not exact:
             raise ClarificationRequired('“'+title+'”可能指多部电影，请选完整名称：'+'、'.join(matches[:5]))
+        if not isolated.movies and not exact:
+            raise ClarificationRequired('样本电影目录中未找到“'+title+'”，请确认片名或选择库内电影。')
         if len(exact)==1:quoted_exact.extend(exact)
     scope=resolve_filters(question,filters,movies,topics)
     if not filters.movie:
