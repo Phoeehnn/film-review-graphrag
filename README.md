@@ -7,7 +7,7 @@
 ![Neo4j](https://img.shields.io/badge/Neo4j-Graph%20%2B%20Vector-4581C3?logo=neo4j&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-SSE-009688?logo=fastapi&logoColor=white)
 
-**把 12.4 万条影评转化为可分析、可检索、可追溯的知识，让大模型基于真实数据完成问答与工具调用。**
+**影评知图是面向 12.4 万条中文影评的 Agentic RAG 问答系统。它用知识图谱做口碑统计，检索影评解释观众的看法，并给出可核对的证据。**
 
 影评知图贯通数据处理、低标注成本的双层情感建模、语义主题发现、多维知识图谱与 Agent 服务。既能分析“观众在讨论什么、态度与情绪有什么差别”，也能通过自然语言完成统计、寻找具体观点、连续追问，并查看查询依据与工具执行过程。
 
@@ -20,13 +20,15 @@
 
 ## Agentic RAG：检索之后，继续检查证据
 
-在领域建模与图谱基础上，增加 **CPU重排、证据覆盖检查、有界补检、统计Fast Path**，并将新版检索能力接入六工具Agent与独立MCP入口。原服务保留，新版独立部署。
+命中 **Fast Path** 的统计题直接执行参数化图查询，无需调用大模型。查找具体观点时，系统用 **BGE 重排器** 在 CPU 上为候选评论排序，再检查评论数量、电影范围，以及多个条件是否落在同一条评论上。
 
-**冻结配对结果：** 76题总Token减少 **32.31%**；自建20题挑战集严格完成率 **50% → 85%**。4道Fast Path命中题均完整完成，模型调用8→0、平均引擎耗时3.09→0.10秒。质量评分采用AI初评与人工抽查，完整分组与口径见[配对评测](docs/AGENTIC_RESULTS.md)。
+证据不足时，混合检索和 Agent 可在原范围内补检，只对新增候选打分。如果仍凑不齐所需证据，回答会说明已找到多少、还缺什么。六工具 Agent 与 MCP 的 `search_comments` 共用这套检索流程。
+
+**Agentic 配对评测（2026-11-28 冻结）**　与已有混合检索系统相比，76 题总 Token 用量减少 **32.31%**；自建20题挑战集严格完成率 **50% → 85%**。4道Fast Path命中题均完整完成，模型调用8→0、平均引擎耗时3.09→0.10秒。质量评分采用AI初评与人工抽查，完整分组与口径见[配对评测](docs/AGENTIC_RESULTS.md)。
 
 ![七阶段编排、Fast Path、工具与有界补检](assets/architecture-agentic.svg)
 
-[启动新版](docs/AGENTIC_DEPLOYMENT.md) · [五分钟演示](docs/AGENTIC_DEMO.md) · [聚合数据](results/agentic-2026-11-28/summary.json)
+[启动新版](docs/AGENTIC_DEPLOYMENT.md) · [五分钟演示](docs/AGENTIC_DEMO.md) · [聚合数据](results/agentic-2026-11-28/summary.json) · [条件补检与增量重排](docs/RETRIEVAL_FIXES.md)
 
 ## 核心设计
 
@@ -119,7 +121,7 @@ BERTopic 通过 UMAP、HDBSCAN 与关键词表示发现讨论主题，经嵌入�
 - **会话状态**：固定条件、历史摘要和真实结果序号分开管理，支持继承、修改与撤销。
 - **Agent 执行**：六个工具共享 Pydantic 校验；最多五轮模型调用、十次工具执行，保留工具轨迹。
 - **查询约束**：每次生成与重写均检查单句只读、范围、LIMIT 与 EXPLAIN；最多两次重写，查询超时 10 秒。
-- **工程交付**：API 与界面分离，SSE 返回真实生成片段；Compose 初始化、MCP 工具复用、可选 Redis 缓存与限流。
+- **工程交付**：FastAPI 通过 SSE 推送问答进度、证据与最终结果，MCP 客户端可调用六个工具。
 
 [安全设计](docs/SECURITY.md) · [MCP 与 Redis](docs/MCP_AND_REDIS.md)
 
@@ -129,9 +131,9 @@ BERTopic 通过 UMAP、HDBSCAN 与关键词表示发现讨论主题，经嵌入�
 
 ![融合问答、Agent与连续追问的评测结果](assets/evaluation-highlights.svg)
 
-**融合检索兼顾统计与观点，Agent 验证工具执行，多轮会话验证条件继承。** 同一组 56 题中，融合严格完成率为 **80.36%**，图谱为 71.43%；Agent 的 20 道任务各运行三次，其中 **18 道连续三次成功**。
+**三路问答与 Agent 评测（冻结 v1.4.1）** 在同一组 56 题中，融合严格完成率为 **80.36%**，图谱为 71.43%；Agent 的 20 道任务各运行三次，其中 **18 道连续三次成功**。
 
-固定题集共 **630 项真实任务**，覆盖检索问答、Agent、查询重写预算及多轮对照；其中 **518 份答案**纳入综合评分，采用 AI 辅助评分与作者审核。另有 **96 项离线检查通过**，覆盖查询安全、范围、会话、SSE 与工具执行。
+固定题集共 **630 项真实任务**，覆盖检索问答、Agent、查询重写预算及多轮对照；其中 **518 份答案**纳入综合评分，采用 AI 辅助评分与作者审核。离线回归覆盖查询安全、会话、SSE、工具执行与补检后的证据覆盖，运行记录见 [GitHub Actions](https://github.com/Phoeehnn/film-review-graphrag/actions/workflows/tests.yml)。
 
 [项目评测与数据](docs/RESULTS.md) · [可核对的聚合数据](results/v1.4.1/summary.json)
 
@@ -143,6 +145,10 @@ BERTopic 通过 UMAP、HDBSCAN 与关键词表示发现讨论主题，经嵌入�
 ## 本地运行
 
 ### 运行服务
+
+**体验 Agentic RAG** 请按[独立部署指南](docs/AGENTIC_DEPLOYMENT.md)启动，界面端口为 `18520`，API 端口为 `18020`。默认可用本地检索和模板统计，生成式回答需配置 DeepSeek 密钥并开启 `AGENTIC_ALLOW_MODEL_CALLS`。
+
+以下命令启动基础 GraphRAG 服务。
 
 需要 Docker Desktop，以及 [数据格式](docs/DATA_FORMAT.md) 中的 CSV、评论向量和预处理文件。数据不随仓库提供；代码供阅读与展示，暂未添加许可证。
 
