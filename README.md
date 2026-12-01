@@ -1,4 +1,4 @@
-# 影评知图：GraphRAG 与 LoRA 核验驱动的 Agentic RAG 系统  
+# 影评知图 · GraphRAG 问答与 LoRA 证据核验
 
 ![影评知图：从评论建模到知识图谱与 Agent 问答](assets/cover.svg)
 
@@ -9,7 +9,7 @@
 
 **影评知图是面向 12.4 万条中文影评的 Agentic RAG 问答系统。它用知识图谱做口碑统计，检索影评解释观众的看法，并给出可核对的证据。**
 
-影评知图贯通数据处理、低标注成本的双层情感建模、语义主题发现、多维知识图谱与 Agent 服务。既能分析“观众在讨论什么、态度与情绪有什么差别”，也能通过自然语言完成统计、寻找具体观点、连续追问，并查看查询依据与工具执行过程。
+影评知图贯通数据处理、低标注成本的双层情感建模、语义主题发现、多维知识图谱与 Agent 服务。既能分析“观众在讨论什么、态度与情绪有什么差别”，也能通过自然语言完成统计、寻找具体观点、连续追问，并查看查询依据与工具执行过程。针对一条评论只满足半个问题的情况，项目另用 **Qwen2.5-1.5B 的 LoRA 监督微调**研究证据核验与候选排序。
 
 **123,693 条评论 · 156 部电影 · 176,650 个节点 · 618,436 条关系**<br>
 **18 个主题 · 3 类评分态度 · 7 类预测情绪 · 384 维共享语义向量**
@@ -29,6 +29,12 @@
 ![七阶段编排、Fast Path、工具与有界补检](assets/architecture-agentic.svg)
 
 [启动新版](docs/AGENTIC_DEPLOYMENT.md) · [五分钟演示](docs/AGENTIC_DEMO.md) · [聚合数据](results/agentic-2026-11-28/summary.json) · [条件补检与增量重排](docs/RETRIEVAL_FIXES.md)
+
+## 领域后训练：让评论同时答中两个条件
+
+用户想找“剧情松散，但演员撑起整部电影”的评论时，单纯夸演技只答中了一半。离线实验将复合问题拆成两个条件，让 **Qwen2.5-1.5B-Instruct** 分别判断评论是支持、反对还是证据不足，并指出依据在哪一句。两项都得到支持的候选优先展示，其余候选保留原有顺序。
+
+使用 **PEFT LoRA SFT** 在注意力的 Q、V 投影上更新约 **109 万个参数**。在 8 部留出电影的 64 项定向判断中，**标签与证据句同时正确从 29 项增至 43 项**。在另一组 20 道历史检索题上，严格 P@5 从原排序的 **38%** 提至 **43%**；原版 Qwen 按相同逐题名额优先展示候选时为 **42%**。[训练方法、对照与数据口径](docs/POSTTRAINING.md) · [训练代码](experiments/posttraining/train_verifier.py)
 
 ## 核心设计
 
@@ -140,6 +146,7 @@ BERTopic 通过 UMAP、HDBSCAN 与关键词表示发现讨论主题，经嵌入�
 ## 技术栈
 
 **建模与知识层：** Sentence-BERT · mDeBERTa / NLI · LightGBM · BERTopic · UMAP · HDBSCAN · LDA · Neo4j 5<br>
+**领域后训练与评测：** PyTorch · Transformers · PEFT LoRA · 指令 SFT · BGE 成对排序 · 严格 P@5<br>
 **大模型与服务层：** Python 3.11 · DeepSeek · Function Calling · FastAPI / SSE · Streamlit · Docker Compose · MCP · Redis · pytest
 
 ## 本地运行

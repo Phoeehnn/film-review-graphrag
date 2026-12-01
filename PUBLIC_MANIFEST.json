@@ -17,7 +17,7 @@
     ".streamlit/config.toml": "bf53dd31d22d48059b1788d7263699485d6612252c2affbe63dc3d0b076313c6",
     "Dockerfile": "15c842a42ae22560f223ff3d473bfe61e680fc31b6d59ceed95a8d4302fc956b",
     "Dockerfile.agentic": "5cc96fe88393675e5dba7ed85b09e89a8c2f63bbebc6d9a93cfd65647eea1822",
-    "README.md": "9346dbc1b97bbd6d715dfe9959954580419567a5a407575bc9c919baada7c6df",
+    "README.md": "0ad0ada8b755448e71edb81438449a303bcd353593d7b433dc00fb45e133c286",
     "agentic.env.example": "30972ba7bc329863e62cdf0ce20e5d9d7070e02f83717568c3547191d7fb9b1c",
     "app.py": "d2ff20e8f9ec2317ca44cca293dc52fa7bd7b722551d19a310fe339d99905858",
     "app_agentic.py": "3bdf3b8e92a3247ccb663f53768d7bdf60fcc30b6f3d863c732f945b784e204c",
@@ -44,7 +44,7 @@
     "docs/GRADING.md": "1625c81e8b15435b0e82acd121d2fd72d31000422dda7eff9b04b2785bb0488a",
     "docs/MCP_AND_REDIS.md": "da421be5c1f70b05bfb120e4cfcff3a966151cd849a4349a20078625af28edd4",
     "docs/MODELING.md": "dd382f7d8d1c92588b58f14df4bdcb1531218e4db843981ff0a6d274e1a00bb9",
-    "docs/PROJECT_DESIGN.md": "5b2dfaac8e4579971b8497560c8261b88ddd2e55d807311dd4e339ac0acba7fc",
+    "docs/PROJECT_DESIGN.md": "8dcc52702616305c5bf5ada428dc914b56481050cbc1d34a51b7e7a25790707b",
     "docs/RESULTS.md": "83abd73e9b1467779566858f6c6023327b5bc904dd3c1ad31382f81654ba5f2d",
     "docs/RETRIEVAL_FIXES.md": "26b1eb969bb06d3fad8621138cf377721b8002d10af89ef10423e7ed135593e3",
     "docs/SECURITY.md": "7ad3c40e59942385d5767153ea637d300ca747face6c02b7ad82dbd9ff09f598",
@@ -167,8 +167,10 @@
     "ui/grading_help.py": "e13ed8d1194375098c16f69878402deaa62e10332614b6a7ab0674c4a1efb6a6",
     "ui/presentation.py": "17dffd39d2961a17a68775cd3e0c31b54d2ff3142aa8e7a3bb853b0bea62540e",
     "ui/request_errors.py": "9a1f2594bf04f4a948fd0e5d92941693303674df8d09d6b7408f15d9da46338e",
-    "ui/run_selection.py": "8fd0998b724caecbdf52bc5fca78bd661edefa30bc5638b8960feb3d8dac3cac"
+    "ui/run_selection.py": "8fd0998b724caecbdf52bc5fca78bd661edefa30bc5638b8960feb3d8dac3cac",
+    "docs/POSTTRAINING.md": "2eb7351eacdaae637ecc346f2c67620e5bba8e8095104ca57cb3c5381252c9f6",
+    "experiments/posttraining/train_verifier.py": "67ac1674ca138bf167acf4b0823a276c03d91e95cfa0e81f3d2d1a4e4cfecb41"
   },
   "text_newlines": "LF",
-  "revision_note": "2026-11-30 retrieval and Agent condition fixes; frozen results and existing tags unchanged"
+  "revision_note": "Offline domain post-training methods, portable SFT entry point and aggregate comparisons."
 }
