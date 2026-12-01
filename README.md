@@ -1,4 +1,4 @@
-# 影评知图 · Film Review GraphRAG
+# 影评知图：GraphRAG 与 LoRA 核验驱动的 Agentic RAG 系统  
 
 ![影评知图：从评论建模到知识图谱与 Agent 问答](assets/cover.svg)
 
